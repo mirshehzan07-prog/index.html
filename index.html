@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIRA — Premium Clothing</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f3f3; }
+    header { background: #111; color: #fff; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; }
+    nav a { color: #ddd; margin-left: 20px; text-decoration: none; font-weight: bold; }
+
+    /* 3D HERO SECTION */
+    #hero { height: 90vh; width: 100%; position: relative; }
+    #hero canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+    #hero-text { position: absolute; z-index: 5; top: 40%; left: 8%; color: white; }
+    #hero-text h2 { font-size: 60px; margin: 0; }
+    #hero-text p { font-size: 20px; }
+
+    /* PRODUCT SECTIONS */
+    section { padding: 60px; }
+    h2 { margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .card img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; }
+    .price { font-weight: bold; margin-top: 10px; }
+
+    footer { background: #111; color: #fff; padding: 30px; text-align: center; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>SIRA</h1>
+  <nav>
+    <a href="#shirts">Shirts</a>
+    <a href="#trousers">Trousers</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<!-- 3D LANDING SECTION -->
+<div id="hero">
+  <div id="hero-text">
+    <h2>SIRA CLOTHING</h2>
+    <p>Premium Shirts, Trousers & Articles</p>
+  </div>
+</div>
+
+<script>
+  // THREE.js 3D ROTATING CUBE (replace with custom 3D models if needed)
+  let scene = new THREE.Scene();
+  let camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  let renderer = new THREE.WebGLRenderer({ alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.getElementById("hero").appendChild(renderer.domElement);
+
+  const geometry = new THREE.BoxGeometry();
+  const material = new THREE.MeshNormalMaterial();
+  const cube = new THREE.Mesh(geometry, material);
+  cube.scale.set(2.5, 2.5, 2.5);
+  scene.add(cube);
+
+  camera.position.z = 5;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    cube.rotation.x += 0.01;
+    cube.rotation.y += 0.01;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+</script>
+
+<!-- SHIRTS SECTION -->
+<section id="shirts">
+  <h2>Shirts Collection</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1520975910755-3a39f8f5c6d6" />
+      <h3>Classic White Shirt</h3>
+      <p class="price">PKR 2,499</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246" />
+      <h3>Premium Black Shirt</h3>
+      <p class="price">PKR 2,999</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1520975911019-9d4f5efc1a2b" />
+      <h3>Blue Denim Shirt</h3>
+      <p class="price">PKR 3,199</p>
+    </div>
+  </div>
+</section>
+
+<!-- TROUSERS SECTION -->
+<section id="trousers">
+  <h2>Trousers Collection</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c" />
+      <h3>Soft Cotton Trouser</h3>
+      <p class="price">PKR 1,999</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531" />
+      <h3>Black Slim Fit Trouser</h3>
+      <p class="price">PKR 2,799</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1580716954990-dc04e3c91f5d" />
+      <h3>Denim Jeans</h3>
+      <p class="price">PKR 3,499</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+  <h2>About SIRA</h2>
+  <p style="max-width: 800px; color:#444; line-height: 1.6;">
+    SIRA is a premium clothing brand focused on high-quality Shirts, Trousers and modern everyday wear.
+    Each product is designed for comfort, durability and minimalistic style.
+  </p>
+</section>
+
+<footer>
+  © 2025 SIRA Clothing — All Rights Reserved
+</footer>
+
+</body>
+</html>
